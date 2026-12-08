@@ -1,2 +1,3 @@
 /** @type {import('next').NextConfig} */
-export default { poweredByHeader: false };
+// The build output lives in a non-hidden folder so zip-based hosts keep it.
+export default { poweredByHeader: false, distDir: 'nextbuild' };
