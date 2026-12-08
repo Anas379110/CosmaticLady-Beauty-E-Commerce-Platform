@@ -10,7 +10,7 @@ Arabic (RTL) online store for cosmetics aimed at the Syrian market. Customers br
 - API: `GET /api/health`, `GET /api/products`, `POST /api/orders`, and admin routes under `/api/admin/*`.
 
 ## Stack
-Next.js 14 (App Router) · TypeScript · Prisma · PostgreSQL · Tailwind CSS · Zod · Docker.
+Next.js 14 (App Router) · TypeScript · Prisma 6 (pg driver adapter, no native engine) · PostgreSQL · Tailwind CSS · Zod · Docker.
 
 ## Honest limits
 - The original description mentioned Supabase auth. This build does **not** use Supabase: the database is plain PostgreSQL (Neon in the hosted instance) and there is a single admin password instead of customer accounts. Customers check out as guests.
