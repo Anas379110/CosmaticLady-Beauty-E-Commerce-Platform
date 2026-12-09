@@ -6,13 +6,13 @@ import CartBadge from '@/components/CartBadge';
 export const metadata: Metadata = {
   title: 'ليدي كوزماتيك | متجر مستحضرات التجميل',
   description: 'متجر إلكتروني لمستحضرات التجميل في سوريا: دفع عند الاستلام أو عبر شام كاش.',
-  metadataBase: new URL('https://cosmetic-lady-store-dd7ab.containers.snapdeploy.app'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://beauty-store-r94p.onrender.com'),
   openGraph: {
     type: 'website',
     siteName: 'ليدي كوزماتيك',
     title: 'ليدي كوزماتيك | متجر مستحضرات التجميل',
     description: 'متجر إلكتروني لمستحضرات التجميل في سوريا: دفع عند الاستلام أو عبر شام كاش.',
-    url: 'https://cosmetic-lady-store-dd7ab.containers.snapdeploy.app/',
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://beauty-store-r94p.onrender.com/',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'واجهة متجر ليدي كوزماتيك' }],
   },
   twitter: { card: 'summary_large_image' },
