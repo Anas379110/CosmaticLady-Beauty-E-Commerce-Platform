@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { addLine, setQty, totalOf } from '../lib/cart';
 import { orderSchema, productSchema } from '../lib/validation';
 import { signToken, verifyToken, passwordMatches } from '../lib/auth';
+import { orderStatusLabel } from '../lib/labels';
 
 beforeAll(() => { process.env.ADMIN_PASSWORD = 'unit-test-password'; });
 
@@ -52,5 +53,16 @@ describe('admin token', () => {
   it('compares the password', () => {
     expect(passwordMatches('unit-test-password')).toBe(true);
     expect(passwordMatches('nope')).toBe(false);
+  });
+});
+
+describe('order status labels', () => {
+  it('renders every known status in Arabic and keeps unknown values as-is', () => {
+    expect(orderStatusLabel('NEW')).toBe('جديد');
+    expect(orderStatusLabel('CONFIRMED')).toBe('مؤكد');
+    expect(orderStatusLabel('SHIPPED')).toBe('تم الشحن');
+    expect(orderStatusLabel('DELIVERED')).toBe('تم التسليم');
+    expect(orderStatusLabel('CANCELLED')).toBe('ملغى');
+    expect(orderStatusLabel('SOMETHING_ELSE')).toBe('SOMETHING_ELSE');
   });
 });
