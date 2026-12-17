@@ -27,6 +27,7 @@ const noRef = await j('/api/orders', { method: 'POST', body: JSON.stringify({ ..
 ok('Sham Cash without reference rejected (422)', noRef.status === 422);
 const order = await j('/api/orders', { method: 'POST', body: JSON.stringify({ ...addr, paymentMethod: 'SHAM_CASH', shamCashRef: 'TX-123456', items: [{ productId: pid, qty: 2 }] }) });
 ok('order created', order.status === 201 && order.body.totalSyp === 50000, JSON.stringify(order.body));
+const opage = await (await fetch(base + '/order/' + order.body.id)).text(); ok('order page shows Arabic status', opage.includes('جديد'));
 const after = await j('/api/admin/products'); ok('stock decremented to 1', after.body.products?.find((p) => p.id === pid)?.stock === 1);
 const upd = await j(`/api/admin/orders/${order.body.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'CANCELLED' }) });
 ok('cancel order', upd.status === 200);

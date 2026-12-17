@@ -19,7 +19,7 @@ export default async function Home({ searchParams }: { searchParams: { category?
         </div>
       )}
       {products.length === 0 ? (
-        <p className="card text-gray-600">لا توجد منتجات بعد. تُضاف المنتجات من لوحة الإدارة.</p>
+        <p className="card text-gray-600">لا توجد منتجات متاحة حاليًا.</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
